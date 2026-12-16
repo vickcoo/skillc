@@ -13,10 +13,23 @@ tested, and installable SKILL.md.
 - Behavioral evaluation
 - Reproducible builds
 
-## Download
+## Install with Homebrew
 
-Download the latest version from
-[GitHub Releases](https://github.com/vickcoo/skillc/releases/latest).
+On macOS or Linux (ARM64 or x86-64), run:
+
+```sh
+brew install vickcoo/tap/skillc
+```
+
+Run `skillc --help` to see commands or `skillc guide` to start writing a spec.
+AI features require a signed-in [Claude Code](https://claude.com/claude-code) CLI.
+
+To upgrade, run `brew update && brew upgrade skillc`.
+To uninstall, run `brew uninstall skillc`.
+
+## Windows
+
+Download `skillc-windows-x64.exe` from the [latest release](https://github.com/vickcoo/skillc/releases/latest).
 
 ## License
 

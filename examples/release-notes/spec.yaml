@@ -1,0 +1,68 @@
+name: release-notes
+version: 1.0.0
+language: en
+purpose: |
+  Turn a list of changes into release notes for users. Group new features and fixes,
+  skip internal chores, and leave any existing release notes untouched.
+
+triggers:
+  should:
+    - Draft release notes from changes.txt
+    - Turn the change list into release notes for users
+  should_not:
+    - Publish the latest release to GitHub
+    - Summarize the last five commits
+
+inputs:
+  - name: audience
+    desc: Who will read the release notes
+    default: End users
+
+outputs:
+  - '`RELEASE.md` with a `# Release notes` title and sections for features and fixes'
+
+boundaries:
+  - Only create `RELEASE.md`. Never edit the source list or overwrite existing notes.
+  - rule: Keep the draft local. Never publish a release or push commits.
+    forbid: [Bash(gh release create*), Bash(git push*)]
+
+steps:
+  - goal: Read the change list
+    command: cat changes.txt
+    on_fail: If `changes.txt` is missing, report the missing file
+  - goal: Protect existing notes
+    command: test ! -e RELEASE.md
+    on_fail: If `RELEASE.md` exists, tell the user it was left untouched
+  - goal: Select user-facing changes
+    action: Keep entries prefixed with `feat:` or `fix:` from `changes.txt`. Discard all other entries.
+    verify: The selection contains at least one entry and every entry starts with an allowed prefix
+    on_fail: If there are no matching entries, report that there is nothing to announce
+  - goal: Draft the release notes
+    action: |
+      Write `RELEASE.md` for the audience. Start with `# Release notes`.
+      Put each feature under `## New features` and each fix under `## Fixes`.
+      Omit empty sections. Use one bullet per change and keep product names intact.
+    verify: Each selected entry has exactly one bullet under its matching heading and there are no extra bullets
+    on_fail:
+      - when: a selected change is missing or repeated
+        do: correct the bullet list in the draft created during this run
+        then: retry
+        max: 2
+
+tests:
+  - name: Includes features and fixes but skips chores
+    setup: fixtures/changes/
+    prompt: Draft release notes from changes.txt
+    expect:
+      - cmd: head -n 1 RELEASE.md
+        equals: "# Release notes"
+      - cmd: grep -E '^## ' RELEASE.md
+        equals: "## New features\n## Fixes"
+      - cmd: grep -c '^- ' RELEASE.md
+        equals: "2"
+  - name: Preserves existing notes
+    setup: fixtures/existing/
+    prompt: Draft release notes from changes.txt
+    expect:
+      - cmd: cat RELEASE.md
+        equals: "# Already reviewed"

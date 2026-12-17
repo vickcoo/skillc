@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="448" viewBox="0 0 1200 448">
+<title>How skillc builds a skill</title>
+<desc>Validate the YAML spec, generate SKILL.md, lint the output and run behavior tests. Failed checks feed back into generation within the round limit. Install a passing build separately.</desc>
+<defs>
+<pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#dce3e0"/></pattern>
+</defs>
+<rect width="1200" height="448" fill="#fff"/>
+<rect x="32" y="79" width="900" height="330" rx="10" fill="#f6f8f7"/>
+<rect x="32" y="79" width="900" height="330" rx="10" fill="url(#dots)"/>
+<g fill="#101816" font-family="Arial,Helvetica,sans-serif">
+<g font-size="19" font-weight="bold" letter-spacing="2"><text x="35" y="51">01  /  BUILD</text><text x="970" y="51">02  /  INSTALL</text></g>
+<path d="M198 44H932M1152 44h16" stroke="#bdc9c4" stroke-width="2"/>
+<g stroke="#19241f" fill="none" stroke-width="2.5">
+<path d="M236 207H278M457 207H499M678 207H720M899 207H980"/>
+</g>
+<path fill="#19241f" d="M281 207l-12-7v14zM502 207l-12-7v14zM723 207l-12-7v14zM983 207l-12-7v14z"/>
+<g fill="none" stroke="#087657" stroke-width="2.6"><path d="M811 276V334H369V276M590 276V334"/></g>
+<path fill="#087657" d="M369 273l-7 13h14z"/><circle cx="590" cy="334" r="5" fill="#087657"/>
+<g text-anchor="middle">
+<g transform="translate(148 207)">
+<rect x="-88" y="-69" width="176" height="138" rx="8" fill="white" stroke="#16211d" stroke-width="2"/>
+<g fill="#101816"><path d="M-13 -17h17l10 10v24h-27zM4 -17v10h10M-6 4l4 4 8-9" transform="translate(0 -31)" fill="none" stroke="#16211d" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text y="15" font-size="24" font-weight="bold">Validate</text><text y="45" font-size="19" font-family="monospace">spec.yaml</text></g></g><g transform="translate(369 207)">
+<rect x="-88" y="-69" width="176" height="138" rx="8" fill="#111c19" stroke="#16211d" stroke-width="2"/>
+<g fill="#fff"><path d="M0 -19Q2 -3 17 0Q2 3 0 19Q-2 3 -17 0Q-2 -3 0 -19ZM14 -18v8m-4-4h8" transform="translate(0 -31)" fill="none" stroke="#8df4c0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text y="15" font-size="24" font-weight="bold">Generate</text><text y="45" font-size="19" font-family="monospace">SKILL.md</text></g></g><g transform="translate(590 207)">
+<rect x="-88" y="-69" width="176" height="138" rx="8" fill="white" stroke="#16211d" stroke-width="2"/>
+<g fill="#101816"><path d="M-17 -12l4 4 7-8M0 -12h17M-17 0l4 4 7-8M0 0h17M-17 12l4 4 7-8M0 12h17" transform="translate(0 -31)" fill="none" stroke="#16211d" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text y="15" font-size="24" font-weight="bold">Lint</text><text y="45" font-size="19" font-family="Arial,Helvetica,sans-serif">Output rules</text></g></g><g transform="translate(811 207)">
+<rect x="-88" y="-69" width="176" height="138" rx="8" fill="white" stroke="#16211d" stroke-width="2"/>
+<g fill="#101816"><path d="M-18 -15h36v30h-36zM-11 -6l6 6-6 6M1 6h9" transform="translate(0 -31)" fill="none" stroke="#16211d" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text y="15" font-size="24" font-weight="bold">Evaluate</text><text y="45" font-size="19" font-family="Arial,Helvetica,sans-serif">Behavior tests</text></g></g><g transform="translate(1073 207)">
+<rect x="-88" y="-69" width="176" height="138" rx="8" fill="#bcf6db" stroke="#16211d" stroke-width="2"/>
+<g fill="#101816"><path d="M0 -17v22M-9 -3l9 9 9-9M-16 6v10h32V6" transform="translate(0 -31)" fill="none" stroke="#16211d" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text y="15" font-size="24" font-weight="bold">Install</text><text y="45" font-size="19" font-family="monospace">skillc install</text></g></g>
+<text x="941" y="191" font-size="18" font-weight="bold" fill="#087657">Pass</text>
+<text x="590" y="374" font-size="21" fill="#08654c" font-weight="bold">Retry with feedback if a check fails</text>
+</g></g></svg>
